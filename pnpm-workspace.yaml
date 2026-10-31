@@ -11,19 +11,23 @@ minimumReleaseAgeExclude:
   - 'typescript-eslint'
   - '@typescript-eslint/*'
   - '@typescript/native-preview*'
-  - katex@0.19.0
-  - shell-quote@1.12.0
-  - zod@4.6.6
-  - zod@3.25.76
+  - zod@3.25.76 || 4.6.6
+  - glob@14.0.3
+  - '@isaacs/nonrecursive-glob-match@1.0.2 || 1.0.3'
+  - minimatch@11.0.3
+  - path-scurry@3.0.0
 
 overrides:
   # No parser-scoped TS pin here: pnpm v12.9.1 silently ignores parent
   # selectors (`pkg>dep`, verified inert in three forms), so both typescript
   # installs ride the 6.x alias directly (ADR 0046).
   brace-expansion: '>=1.1.20'
+  glob: '>=14.0.2'
   js-yaml: '>=5.4.1'
   katex: '>=0.18.2'
   markdown-it: '>=14.3.3 <15.0.0'
+  minimatch: '>=11.0.1'
+  re2js: '>=2.8.7'
   shell-quote: '>=1.11.0'
   smol-toml: '>=1.9.0'
   'zod@3.25.76': 'npm:zod@4.6.6'
@@ -39,3 +43,4 @@ trustPolicyExclude:
   # docs-site toolchain pins (ADR 0046). Same class of pnpm false positive
   # as semver@6.3.1 above (pnpm/pnpm#10202).
   - undici-types@6.21.0
+  - chromium-bidi@157.0.8090-0
