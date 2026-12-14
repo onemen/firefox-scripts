@@ -15,15 +15,15 @@
   "author": "tabmix.onemen@gmail.com",
   "license": "MIT",
   "dependencies": {
-    "@astrojs/check": "^0.9.10",
-    "@astrojs/markdown-satteri": "0.4.2",
-    "@astrojs/starlight": "0.42.4",
-    "@pagefind/default-ui": "1.5.2",
-    "astro": "^7.3.5",
+    "@astrojs/check": "^0.9.12",
+    "@astrojs/markdown-satteri": "0.4.10",
+    "@astrojs/starlight": "0.43.2",
+    "@pagefind/default-ui": "1.6.0",
+    "astro": "^7.4.14",
     "hast-util-is-element": "3.0.0",
-    "satteri": "0.10.5",
+    "satteri": "0.11.7",
     "sharp": "^0.35.5",
-    "unist-util-visit": "5.1.0"
+    "unist-util-visit": "5.2.0"
   },
   "devDependencies": {
     "typescript": "npm:@typescript/typescript6@^6.0.2"
