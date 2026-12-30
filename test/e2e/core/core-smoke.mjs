@@ -140,6 +140,17 @@ try {
   // 3) the console mirror, last: a failure here must not cost the marker
   try {
     const cs = Cc['@mozilla.org/consoleservice;1'].getService(Ci.nsIConsoleService);
+    // Messages logged before this listener exists (BootstrapLoader runs before
+    // the probe) are still held by the console service: drain them first.
+    try {
+      for (const m of cs.getMessageArray ? cs.getMessageArray() : []) {
+        try {
+          emit(new Date().toISOString() + ' ' + (m.message || m.errorMessage || String(m)));
+        } catch (e) {}
+      }
+    } catch (e) {
+      emit('  console history unavailable: ' + e);
+    }
     cs.registerListener({
       observe(aMessage, aTopic, aData) {
         try {
@@ -347,7 +358,12 @@ async function runSmoke(counter, opts, snapshotDir) {
   try {
     browser = await launchFirefox(opts.firefox, seeded.profileDir, {
       headless: opts.headless,
-      extraPrefsFirefox: seeded.prefs,
+      extraPrefsFirefox: {
+        ...seeded.prefs,
+        // Turn on the developer failure log so a broken BootstrapLoader is
+        // reported in the console mirror and caught below.
+        'extensions.firefox-scripts.logBootstrapLoaderFailures': true,
+      },
     });
     attachProcessLogging(browser, label);
     const ready = await waitForFirstPage(browser);

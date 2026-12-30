@@ -6,36 +6,85 @@
 
 const Services = globalThis.Services;
 
-ChromeUtils.defineESModuleGetters(this, {
-  Blocklist: 'resource://gre/modules/Blocklist.sys.mjs',
-  ConsoleAPI: 'resource://gre/modules/Console.sys.mjs',
-  InstallRDF: 'chrome://userchromejs/content/RDFManifestConverter.sys.mjs',
-  NetUtil: 'resource://gre/modules/NetUtil.sys.mjs',
-});
+/**
+ * User-controlled switch for failure logging: the log is off by default so a
+ * failed load stays silent in normal use. Developers enable the pref to get a
+ * message that says what failed and where to report it.
+ */
+const PREF_LOG_FAILURES = 'extensions.firefox-scripts.logBootstrapLoaderFailures';
 
-const {AddonManager, AddonManagerPrivate} = ChromeUtils.importESModule(
-  'resource://gre/modules/AddonManager.sys.mjs'
-);
-const {XPIDatabase, AddonInternal} = ChromeUtils.importESModule(
-  'resource://gre/modules/addons/XPIDatabase.sys.mjs'
-);
-const {XPIExports} = ChromeUtils.importESModule('resource://gre/modules/addons/XPIExports.sys.mjs');
+/**
+ * Log a failure that prevents BootstrapLoader from loading or initializing.
+ * Only when the developer pref is enabled.
+ */
+function reportBootstrapLoaderFailure(error) {
+  let enabled = false;
+  try {
+    enabled = globalThis.Services?.prefs?.getBoolPref(PREF_LOG_FAILURES, false) === true;
+  } catch {
+    // pref service unavailable
+  }
+  if (!enabled) {
+    return;
+  }
+  const detail = error && error.message ? error.message : String(error);
+  const message =
+    `Firefox Scripts: BootstrapLoader failed: ${detail}. ` +
+    'Report about this to Firefox Scripts developer at ' +
+    'https://github.com/onemen/firefox-scripts/issues';
+  try {
+    globalThis.console?.error(message, error);
+  } catch {
+    // console unavailable
+  }
+  try {
+    globalThis.Services?.console?.logStringMessage(message);
+  } catch {
+    // console service unavailable
+  }
+}
 
-ChromeUtils.defineLazyGetter(this, 'BOOTSTRAP_REASONS', () => {
-  const {XPIProvider} = ChromeUtils.importESModule(
-    'resource://gre/modules/addons/XPIProvider.sys.mjs'
-  );
-  return XPIProvider.BOOTSTRAP_REASONS;
-});
+let AddonManager, AddonManagerPrivate, AddonInternal, XPIDatabase, XPIExports;
+let setupError;
+try {
+  ChromeUtils.defineESModuleGetters(this, {
+    Blocklist: 'resource://gre/modules/Blocklist.sys.mjs',
+    ConsoleAPI: 'resource://gre/modules/Console.sys.mjs',
+    InstallRDF: 'chrome://userchromejs/content/RDFManifestConverter.sys.mjs',
+    NetUtil: 'resource://gre/modules/NetUtil.sys.mjs',
+  });
 
-ChromeUtils.defineLazyGetter(this, 'logger', () => {
-  const {ConsoleAPI} = ChromeUtils.importESModule('resource://gre/modules/Console.sys.mjs');
-  const consoleOptions = {
-    maxLogLevel: 'all',
-    prefix: 'BootstrapLoader',
-  };
-  return new ConsoleAPI(consoleOptions);
-});
+  // 164.0a1 moved the add-on internals to moz-src:// and removed the
+  // resource://gre/modules/addons/ alias. moz-src:// does not exist before it.
+  const ADDONS_MODULE_BASE =
+    Services.vc.compare(Services.appinfo.platformVersion, '164.0a1') >= 0 ?
+      'moz-src:///toolkit/mozapps/extensions/internal/'
+    : 'resource://gre/modules/addons/';
+
+  ({AddonManager, AddonManagerPrivate} = ChromeUtils.importESModule(
+    'resource://gre/modules/AddonManager.sys.mjs'
+  ));
+  ({XPIDatabase, AddonInternal} = ChromeUtils.importESModule(
+    ADDONS_MODULE_BASE + 'XPIDatabase.sys.mjs'
+  ));
+  ({XPIExports} = ChromeUtils.importESModule(ADDONS_MODULE_BASE + 'XPIExports.sys.mjs'));
+
+  ChromeUtils.defineLazyGetter(this, 'BOOTSTRAP_REASONS', () => {
+    const {XPIProvider} = ChromeUtils.importESModule(ADDONS_MODULE_BASE + 'XPIProvider.sys.mjs');
+    return XPIProvider.BOOTSTRAP_REASONS;
+  });
+
+  ChromeUtils.defineLazyGetter(this, 'logger', () => {
+    const {ConsoleAPI} = ChromeUtils.importESModule('resource://gre/modules/Console.sys.mjs');
+    const consoleOptions = {
+      maxLogLevel: 'all',
+      prefix: 'BootstrapLoader',
+    };
+    return new ConsoleAPI(consoleOptions);
+  });
+} catch (e) {
+  setupError = e;
+}
 
 /**
  * True when a legacy-extension loader equivalent to this file is already
@@ -656,6 +705,14 @@ function initBootstrapLoader() {
   }
 }
 
-if (!bootstrapLoaderBundled()) {
-  initBootstrapLoader();
+if (setupError) {
+  reportBootstrapLoaderFailure(setupError);
+} else {
+  try {
+    if (!bootstrapLoaderBundled()) {
+      initBootstrapLoader();
+    }
+  } catch (e) {
+    reportBootstrapLoaderFailure(e);
+  }
 }
