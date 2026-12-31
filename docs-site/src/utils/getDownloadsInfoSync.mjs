@@ -95,8 +95,8 @@ export function assetUrl(tag, assetName) {
 } /**
  * One dropdown per release family, newest first (the releases API returns
  * newest first, and frozenReleases preserves that order). Kept here and not in
- * download.mdx: MDX top-level statements cannot contain `{` object literals,
- * so the page imports these ready-made.
+ * download.mdx: MDX top-level statements cannot contain `{` object literals, so
+ * the page imports these ready-made.
  */
 
 /** The files each dropdown offers, with the per-OS / per-package labels. */

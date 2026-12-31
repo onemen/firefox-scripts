@@ -194,12 +194,12 @@ export function isOursFinding(runPaths, repoRoot) {
  * merged with the rendered checkboxes winning:
  *
  * 1. the ledger comment blob (first/last-seen dates + handled entries);
- * 2. the RENDERED checkboxes on needs-action rows — a maintainer ticks the visible
- *    box, but the blob in that same body still says unticked, so the tick must
- *    be harvested from the row itself (the row's finding id is recomputed from
- *    its message text). Only needs-action rows carry checkboxes — informational
- *    and fixed rows deliberately have none, so an empty box can never read as a
- *    TODO.
+ * 2. the RENDERED checkboxes on needs-action rows, a maintainer ticks the
+ *    visible box, but the blob in that same body still says unticked, so the
+ *    tick must be harvested from the row itself (the row's finding id is
+ *    recomputed from its message text). Only needs-action rows carry checkboxes
+ *    informational and fixed rows deliberately have none, so an empty box can
+ *    never read as a TODO.
  *
  * Unknown/corrupt ledger → fresh state (nothing lost that a new scan would not
  * re-derive).

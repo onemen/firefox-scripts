@@ -11,23 +11,16 @@ minimumReleaseAgeExclude:
   - 'typescript-eslint'
   - '@typescript-eslint/*'
   - '@typescript/native-preview*'
-  - katex@0.19.0
-  - shell-quote@1.12.0
-  - zod@4.6.6
-  - zod@3.25.76
 
 overrides:
-  # No parser-scoped TS pin here: pnpm v12.9.1 silently ignores parent
-  # selectors (`pkg>dep`, verified inert in three forms), so both typescript
-  # installs ride the 6.x alias directly (ADR 0046).
-  brace-expansion: '>=1.1.20'
-  js-yaml: '>=5.4.1'
+  glob: '>=15.0.14'
   katex: '>=0.18.2'
-  markdown-it: '>=14.3.3 <15.0.0'
-  shell-quote: '>=1.11.0'
-  smol-toml: '>=1.9.0'
-  'zod@3.25.76': 'npm:zod@4.6.6'
-  zod@4: '>=4.6.6'
+  # eslint-plugin-jsx-a11y@6.10.2 calls minimatch as a function (minimatch 3's
+  # CJS export); minimatch 11 exports an object and crashes MDX linting. Keep
+  # minimatch 3 callers on the patched 3.1.5 and everyone else on 11+.
+  'minimatch@<4': '3.1.5'
+  minimatch: '>=11.0.23'
+  domutils@<=4.0.2: '>=4.1.0 <5.0.0'
 
 trustPolicy: no-downgrade
 
@@ -39,3 +32,4 @@ trustPolicyExclude:
   # docs-site toolchain pins (ADR 0046). Same class of pnpm false positive
   # as semver@6.3.1 above (pnpm/pnpm#10202).
   - undici-types@6.21.0
+  - chromium-bidi@157.0.8090-0

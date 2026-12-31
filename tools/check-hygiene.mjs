@@ -15,18 +15,18 @@
  *    or string start, so dot-led and bare relative paths still flag). Docs may
  *    explain the gitignore rule itself, so there only a concrete dot-local path
  *    reference counts.
- * 2. Leftover markers: batch / audit / section tokens carrying an ID in code are
- *    review provenance that should never have shipped. The digit-less
+ * 2. Leftover markers: batch / audit / section tokens carrying an ID in code
+ *    are review provenance that should never have shipped. The digit-less
  *    placeholders issues use to describe this rule stay clean.
- * 3. Uncommitted-conversation references: code cites docs, code, issues or PRs —
+ * 3. Uncommitted-conversation references: code cites docs, code, issues or PRs
  *    never a transcript from a machine chat (share links and chat phrasing).
  * 4. Authored skills stay under SKILL_LINE_CAP lines. Third-party skills carry
  *    github-repo frontmatter and are exempt (byte-identical upstream, ADR
  *    0022).
- * 5. New prose and comments never use the em dash character (commas, parentheses,
- *    or periods instead). Only added lines are judged, so the existing
- *    occurrences are grandfathered; string literals, fenced code blocks, and
- *    inline code spans are not prose and stay out of scope.
+ * 5. New prose and comments never use the em dash character (commas,
+ *    parentheses, or periods instead). Only added lines are judged, so the
+ *    existing occurrences are grandfathered; string literals, fenced code
+ *    blocks, and inline code spans are not prose and stay out of scope.
  *
  * Comment hygiene in this file: the literal tokens are never written here —
  * fixtures in the test build them by concatenation, prose uses placeholders

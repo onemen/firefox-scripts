@@ -49,12 +49,11 @@ import {fetchBuildId} from '../../../tools/ci/nightly-buildid.mjs';
  *   temporary `ci-downloads` release and then the cached previous installer. *
  *
  *   - {url|resolver, args, portable: true, portableExe} → the recipe's NSIS
- *       installer ALSO supports a portable layout (fork-portable E2E legs,
- *       #38): with PORTABLE_BROWSER_DIR set, the installer runs `/S /D=<dir>`
- *       into that directory instead of Program Files, and the binary is
- *       `portableExe` at its root. The official Mozilla builds instead keep
- *       their own portable path below — extract-only, the installer is never
- *       run.
+ *     installer ALSO supports a portable layout (fork-portable E2E legs, #38):
+ *     with PORTABLE_BROWSER_DIR set, the installer runs `/S /D=<dir>` into that
+ *     directory instead of Program Files, and the binary is `portableExe` at
+ *     its root. The official Mozilla builds instead keep their own portable
+ *     path below, extract-only, the installer is never run.
  * - `manual: true` → no automated install; `page` is the official download page
  *   (informational, for the manual legs).
  *
@@ -1193,8 +1192,8 @@ export function portableBinaryPath(dest, platform, app = 'Firefox.app') {
  * and Nightly win64 installers: all three share the identical structure
  * (`core`
  *
- * - `setup.exe` + one NSIS data blob) and `core/application.ini` identifies each
- *   channel; the launcher is `core/firefox.exe` for every one.
+ * - `setup.exe` + one NSIS data blob) and `core/application.ini` identifies
+ *   each channel; the launcher is `core/firefox.exe` for every one.
  *
  * 7z is a hard dependency of the Windows E2E legs (e2e.yml installs it); the
  * error message tells a local user how to get it.

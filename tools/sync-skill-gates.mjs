@@ -8,7 +8,7 @@
  * (the same `loadInventory()` source of truth the watchdog uses) and applied as
  * a generated block to two gate files:
  *
- * - `config/.prettierignore` — a managed block between BEGIN/END comment markers
+ * - `config/.prettierignore`, a managed block between BEGIN/END comment markers
  *   holds one glob ignoring every skill directory, then one negated (un-ignore)
  *   line per authored skill, then one comment line per third-party skill
  *   (provenance at a glance). (The literal patterns live in
@@ -29,9 +29,9 @@
  *
  * Modes:
  *
- * - (default) `--check` — exit 1 when the generated block is out of sync, or when
- *   any skill-gating line sits outside the block (used by the format scripts
- *   and CI).
+ * - (default) `--check`, exit 1 when the generated block is out of sync, or
+ *   when any skill-gating line sits outside the block (used by the format
+ *   scripts and CI).
  * - `--fix` — rewrite the block in place and strip stray lines (`pnpm
  *   format:fix`).
  *

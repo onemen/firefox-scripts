@@ -16,32 +16,30 @@
  *   folder's tree SHA at the recorded ref and at the source repo's default
  *   branch via the GitHub API and classify:
  *
- *   - `content-drift` — the folder tree at the recorded ref no longer matches the
- *       frontmatter (rolling tag moved; exactly what `gh skill update <skill>`
- *       would apply).
- *   - `ref-behind` — the recorded ref lags the default branch AND the skill folder
- *       changed there. Static-tag installs never trigger `gh skill update` (no
- *       drift at the recorded ref), so the actionable command is a forced
- *       reinstall instead.
+ *   - `content-drift`, the folder tree at the recorded ref no longer matches
+ *     the frontmatter (rolling tag moved; exactly what `gh skill update
+ *     <skill>` would apply).
+ *   - `ref-behind`, the recorded ref lags the default branch AND the skill
+ *     folder changed there. Static-tag installs never trigger `gh skill update`
+ *     (no drift at the recorded ref), so the actionable command is a forced
+ *     reinstall instead.
  *   - `ref-missing` — the recorded ref no longer exists upstream. Findings
- *       open/update ONE rolling tracking issue (`[skills-watchdog] third-party
- *       skill drift`, label `skills-watchdog`) listing each drifted skill with
- *       its exact update command; when a later run finds no drift, the open
- *       issue is closed. Updates are never pushed: they land as human-reviewed
- *       PRs.
- * - Newer-release scan (same run, static tag refs only): the content checks above
- *   are blind to "upstream published a newer tag" when neither the pin nor the
- *   folder content moved (e.g. a CLI-only release). `collectNewerTags` lists
- *   the source repo's tags, finds the newest one in the pinned series
+ *     open/update ONE rolling tracking issue (`[skills-watchdog] third-party
+ *     skill drift`, label `skills-watchdog`) listing each drifted skill with
+ *     its exact update command; when a later run finds no drift, the open issue
+ *     is closed. Updates are never pushed: they land as human-reviewed PRs.
+ * - Newer-release scan (same run, static tag refs only): the content checks
+ *   above are blind to "upstream published a newer tag" when neither the pin
+ *   nor the folder content moved (e.g. a CLI-only release). `collectNewerTags`
+ *   lists the source repo's tags, finds the newest one in the pinned series
  *   (namespace-aware: `bin-v*` never competes with `v*`), and classifies:
  *
- *   - `newer-tag` — the newest in-series tag is at least NEWER_TAG_COOLDOWN_DAYS
- *       old → actionable row in the tracking issue (forced reinstall
- *       re-resolves latest).
- *   - below the cooldown → an informational log line only; the next weekly run ages
- *       it into action (the weekly cadence IS the cooldown). Rolling refs
- *       (`refs/heads/*`) skip the scan — their content checks already cover
- *       them.
+ *   - `newer-tag`, the newest in-series tag is at least NEWER_TAG_COOLDOWN_DAYS
+ *     old → actionable row in the tracking issue (forced reinstall re-resolves
+ *     latest).
+ *   - below the cooldown → an informational log line only; the next weekly run
+ *     ages it into action (the weekly cadence IS the cooldown). Rolling refs
+ *     (`refs/heads/*`) skip the scan, their content checks already cover them.
  * - PR (`--pr`): stateless and always green — findings surface as `::warning::`
  *   annotations so the check can be required without blocking. No issues, no
  *   writes.

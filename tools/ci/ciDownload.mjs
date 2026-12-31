@@ -12,12 +12,12 @@
  *
  * The script:
  *
- * 1. infers browser + version from the filename (same patterns the resolver uses;
- *    `--browser` / `--version` override);
+ * 1. infers browser + version from the filename (same patterns the resolver
+ *    uses; `--browser` / `--version` override);
  * 2. creates the fixed-tag `ci-downloads` release on demand (body marks it
  *    temporary + creation date) — the steady state is "release absent";
- * 3. uploads the asset renamed to the resolver's expected asset name (`--clobber`
- *    so a re-upload replaces it);
+ * 3. uploads the asset renamed to the resolver's expected asset name
+ *    (`--clobber` so a re-upload replaces it);
  * 4. dispatches `e2e.yml` with `browser` (+ `version` when given) — a
  *    single-browser run that consumes the asset. CI's cleanup-ci-downloads job
  *    deletes the asset afterwards, and the release once empty.

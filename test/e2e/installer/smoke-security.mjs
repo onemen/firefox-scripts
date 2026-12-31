@@ -8,8 +8,8 @@
  * 2. Every state-changing /api route rejects a WRONG token.
  * 3. Every state-changing route accepts a VALID token (passes the gate; the
  *    handler may still return a business error — that's fine).
- * 4. No response carries an Access-Control-Allow-Origin header (the wildcard CORS
- *    that made cross-origin pages able to drive the API is gone).
+ * 4. No response carries an Access-Control-Allow-Origin header (the wildcard
+ *    CORS that made cross-origin pages able to drive the API is gone).
  *
  * Usage (run from the repo root, after `pnpm snapshot:dev`): node
  * test/e2e/installer/smoke-security.mjs
