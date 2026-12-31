@@ -28,7 +28,7 @@
  *
  * - `-One` (no space before the marker) is not matched — the space-bearing form
  *   is what a prettier reflow leaves behind;
- * - a fused marker after a comma/word boundary (`…record, -and`) is not matched —
+ * - a fused marker after a comma/word boundary (`…record, -and`) is not matched
  *   flagging those drowns the signal in legitimate mid-line enumerations.
  *   Matches inside inline code spans (`…`) and fenced blocks are ignored:
  *   quoting the buggy string is not making the mistake. Em-dashes and minus

@@ -11,8 +11,8 @@
  *
  * Checked per file:
  *
- * - `pnpm <script>` (and `pnpm run <script>`) must name a package.json script, a
- *   whitelisted pnpm builtin (`install`, `exec`, ...), or a family wildcard
+ * - `pnpm <script>` (and `pnpm run <script>`) must name a package.json script,
+ *   a whitelisted pnpm builtin (`install`, `exec`, ...), or a family wildcard
  *   whose prefix matches at least one script (`publish:*`, `test:e2e:*`). Bare
  *   `pnpm publish` is deliberately NOT whitelisted: the builtin would publish
  *   the package, not the release. `pnpm --dir <dir> <script>` resolves against

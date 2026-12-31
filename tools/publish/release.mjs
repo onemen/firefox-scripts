@@ -126,8 +126,8 @@ const PROBE_ERROR_STREAK = 3;
  * 1. `git fetch --quiet` first — a freshly merged main commit is unknown to the
  *    local remote-tracking refs until then, and the refs are what the
  *    resolution reads. A failed fetch (offline) only warns.
- * 2. A hex-WORD that names an existing TAG or remote-tracked branch is a NAME, not
- *    a SHA — it passes through (named refs win over hash interpretation). A
+ * 2. A hex-WORD that names an existing TAG or remote-tracked branch is a NAME,
+ *    not a SHA, it passes through (named refs win over hash interpretation). A
  *    hex-WORD naming only a LOCAL branch fails with the local-only error: the
  *    dispatch API cannot see it.
  * 3. Candidates: remote-tracked branches ON `origin` — the repository these
@@ -138,12 +138,12 @@ const PROBE_ERROR_STREAK = 3;
  *    wrong repo (CodeRabbit review of this very fix). `origin/HEAD` (a symref
  *    alias, not a name) is skipped; `<remote>/x` maps to the plain `x` the API
  *    expects.
- * 4. Preference: an `origin` branch whose remote tip IS the commit (exact identity
- *    — the fresh-merge case: `origin/main` at the just-merged sha), then a tag
- *    whose target is the commit, then any containing branch — for those the run
- *    builds that ref's target commit, not the requested one, and the notice
- *    says so (exactness is DECIDED, not assumed: the selected ref's commit is
- *    resolved and compared).
+ * 4. Preference: an `origin` branch whose remote tip IS the commit (exact
+ *    identity, the fresh-merge case: `origin/main` at the just-merged sha),
+ *    then a tag whose target is the commit, then any containing branch, for
+ *    those the run builds that ref's target commit, not the requested one, and
+ *    the notice says so (exactness is DECIDED, not assumed: the selected ref's
+ *    commit is resolved and compared).
  *
  * Non-SHA refs (branch/tag names) pass through untouched: gh already dispatches
  * them and errors loudly for unknown ones.

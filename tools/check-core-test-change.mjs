@@ -19,11 +19,11 @@
  * DESIGN — deliberately narrow, because a gate that cries wolf gets deleted:
  *
  * - It fires only on `core/**` changes. Any other PR is untouched.
- * - It requires SOME test change, not a specific one. A fix, a regression test, a
- *   new edge case — all satisfy it. Naming which test _should_ change is a
+ * - It requires SOME test change, not a specific one. A fix, a regression test,
+ *   a new edge case, all satisfy it. Naming which test _should_ change is a
  *   reviewer's judgement, and a wrong guess here would block a correct PR.
- * - It NEVER fires when the PR is docs- or tooling-only in `core/` terms, and it
- *   can be waived with a `#no-core-test-gate` marker in the PR body, for the
+ * - It NEVER fires when the PR is docs- or tooling-only in `core/` terms, and
+ *   it can be waived with a `#no-core-test-gate` marker in the PR body, for the
  *   legitimate case where a `core/**` change provably cannot be covered (a
  *   comment fix, a rename). The marker is reported in the failure output so a
  *   waived gate is visible rather than silent.

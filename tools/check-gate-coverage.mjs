@@ -7,8 +7,8 @@
  * green aggregate check must cover every job. Two regressions are invisible to
  * the runtime guards in .github/actions/verify-gate:
  *
- * 1. A NEW job added to a workflow is silently INVISIBLE to the gate unless it is
- *    listed in the gate's `needs:`.
+ * 1. A NEW job added to a workflow is silently INVISIBLE to the gate unless it
+ *    is listed in the gate's `needs:`.
  * 2. A path-filter `if:` removed from a gated job silently un-gates it (the
  *    runtime skip-guard only fires on the NEXT docs-only PR).
  *
@@ -18,20 +18,20 @@
  * - gated-if: each independently filtered job carries its expected job-level
  *   changed-paths `if:` (the e2e workflow uses separate installer/updater/core
  *   outputs, so a single branchKey no longer describes it).
- * - no-job-if: jobs that must always run/report (the always-report design) carry
- *   NO job-level `if:`.
+ * - no-job-if: jobs that must always run/report (the always-report design)
+ *   carry NO job-level `if:`.
  * - gate-if: the gate job carries `if: always()`.
  * - applicability: every independently filtered job is listed in the gate's
  *   `applicability:` block, so verify.sh can require it skipped when not
  *   applicable.
- * - verify-gate-uses: the gate job invokes ./.github/actions/verify-gate exactly
- *   once, and ONLY that step's `with:` block is parsed as gate wiring (another
- *   action's inputs must not satisfy the contract).
- * - post-gate: jobs declared in the contract's `postGate` list run AFTER the gate
- *   (they `needs:` it — e.g. the E2E workflow's validated-versions recorder,
- *   #4). They cannot bypass the gate, so they are exempt from needs-coverage,
- *   but they must exist, must need the gate, and must not be wired into the
- *   gate's verify-gate results (that would create a cycle).
+ * - verify-gate-uses: the gate job invokes ./.github/actions/verify-gate
+ *   exactly once, and ONLY that step's `with:` block is parsed as gate wiring
+ *   (another action's inputs must not satisfy the contract).
+ * - post-gate: jobs declared in the contract's `postGate` list run AFTER the
+ *   gate (they `needs:` it, e.g. the E2E workflow's validated-versions
+ *   recorder, #4). They cannot bypass the gate, so they are exempt from
+ *   needs-coverage, but they must exist, must need the gate, and must not be
+ *   wired into the gate's verify-gate results (that would create a cycle).
  *
  * Exit code 0 = contract holds. Run via `pnpm check:gates` (part of the
  * `checks` CI job). The parser is deliberately small — the workflow files are

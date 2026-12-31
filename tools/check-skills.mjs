@@ -13,7 +13,7 @@
  *
  * Checks, per skill directory under `.agents/skills/`:
  *
- * - a SKILL.md exists (a directory without one is invisible to every other tool —
+ * - a SKILL.md exists (a directory without one is invisible to every other tool
  *   flagged instead of silently skipped);
  * - the tree stays flat (ADR 0022, decision 4): every SKILL.md sits at
  *   `.agents/skills/<name>/SKILL.md` — a nested SKILL.md would betray a second
@@ -22,9 +22,9 @@
  *   contents;
  * - `name` and `description` are present and non-empty, and `name` matches the
  *   directory name;
- * - authored skills (no `metadata.github-repo`) carry no `metadata.github-*` keys
- *   at all — a partial block is the manually-copied-skill signature that ADR
- *   0022 retired;
+ * - authored skills (no `metadata.github-repo`) carry no `metadata.github-*`
+ *   keys at all, a partial block is the manually-copied-skill signature that
+ *   ADR 0022 retired;
  * - third-party skills carry all four gh-injected keys (`github-repo/-ref/
  *   -path/-tree-sha`) and a parseable `github-repo` URL;
  * - every frontmatter key (top-level and `metadata.`) is on the known-key

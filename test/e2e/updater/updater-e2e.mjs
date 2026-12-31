@@ -971,10 +971,10 @@ function collectConsoleErrors(profileDir, allowPatterns = []) {
  * Assert the console mirror recorded zero errors from the updater scripts. Two
  * line shapes count as ours:
  *
- * - script errors sourced from chrome://firefox-scripts/.../updater/* (the engine
- *   module and the tab's updater.js/updater-ui.js), and
- * - the logStringMessage-routed logError lines — ConsoleAPI (console.error) never
- *   reaches the console service, so the tab's logError also emits a plain
+ * - script errors sourced from chrome://firefox-scripts/.../updater/* (the
+ *   engine module and the tab's updater.js/updater-ui.js), and
+ * - the logStringMessage-routed logError lines, ConsoleAPI (console.error)
+ *   never reaches the console service, so the tab's logError also emits a plain
  *   "Firefox Scripts updater: <msg>" line that carries no source; the stable
  *   prefix is the marker. Two shipped bugs surfaced as console errors (helper
  *   checksum mojibake, CSP-blocked inline style) that green CI never saw —
@@ -1259,8 +1259,8 @@ async function findRenderedUpdaterPage(browser, variant, timeoutMs = 30_000) {
  * - a click on a DISABLED button does nothing at all, and the old assertion
  *   returned true regardless of `btn.disabled` (the Snap branch checked it, the
  *   standard one did not);
- * - a click in a document that is going away (see findRenderedUpdaterPage) leaves
- *   no trace either.
+ * - a click in a document that is going away (see findRenderedUpdaterPage)
+ *   leaves no trace either.
  *
  * The engine's acceptance is observable: both install flows call
  * sendProgress(5, 'Downloading …zip…') BEFORE their first await, so the
@@ -3537,12 +3537,12 @@ const HELPER_SPAWN_ALLOW = [
  *    downloads exactly these.
  * 2. ACL-DENY the browser's GreD (icacls) so the direct IOUtils copy fails and
  *    installConfig falls through to the helper.
- * 3. Click Update and assert the flow gets PAST verification: the console mirror
- *    must show NO 'failed checksum verification' error (the old bug's
+ * 3. Click Update and assert the flow gets PAST verification: the console
+ *    mirror must show NO 'failed checksum verification' error (the old bug's
  *    signature), and the failure mode must be the elevation path (exit 2 cancel
  *    / progress error), never verification.
- * 4. Remove the ACL and verify GreD content is UNCHANGED (a verified helper that
- *    could not elevate must not have copied anything).
+ * 4. Remove the ACL and verify GreD content is UNCHANGED (a verified helper
+ *    that could not elevate must not have copied anything).
  *
  * The stand-in bytes are never executed (UAC cannot succeed headless), so this
  * stays a checksum-verification test — the real elevated copy is the installer

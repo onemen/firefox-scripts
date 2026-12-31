@@ -9,41 +9,40 @@
  *
  * - Nightly (schedule/workflow_dispatch). For each browser CI installs it:
  *
- *   1. VERSION — reads the current release version from the vendor's API (Firefox
- *        product-details, LibreWolf Codeberg packages, Floorp / Zen / Waterfox
- *        GitHub releases). Nothing is downloaded.
- *   2. ENDPOINT — fetches the resolved installer URL with a 1 KB range request and
- *        asserts the host still serves a binary (2xx, binary content-type,
- *        plausible size). Catches 404s, HTML error pages and hosts that changed
- *        shape.
- *   3. SHA-256 — when the version changed since the last run (or on the first run),
- *        downloads the installer once, hashes it and records {version, size,
- *        sha256} in the baseline (.watchdog/baseline.json, stored in the
- *        Actions cache). Same-version runs re-check only the 1 KB range, but
- *        flag a size change (binary replaced without a bump) — except the
- *        rolling binaries (nightly: fresh binaries inside one N.0a1 window,
- *        #276), where the replacement is re-verified with a full download
- *        instead of flagged. Each run logs the baseline's cache-hit status and
- *        age, so a silently evicted cache is visible instead of masquerading as
- *        a first run.
- *   4. META ISSUE — one `[url-watchdog] status` issue is kept current after every
- *        run: a per-browser status table (last verified version, size +
- *        SHA-256, the run that last changed the row, a status tag, the CI-cache
- *        fallback, the cold-download transfer time, and the E2E-validated
- *        version with its run link for every row) plus the human ESR fallback
- *        line and the cache-usage footer — the durable SHA-256 ledger itself
- *        stays in baseline.json (search `label:url-watchdog` for it).
- *   5. ERROR ISSUES — rot and same-version size changes still open their own issue,
- *        deduped per browser (the exact issue title is matched against open
- *        issues carrying the `url-watchdog` label; rolling binaries like
- *        nightly are excluded, #276); the watchdog auto-closes any open failure
- *        issue for a browser once a later run checks it green again.
- *   6. E2E DISPATCH — a new release triggers the browser E2E: fork browsers get a
- *        single-browser dispatch (the ADR 0021 manual escape), the hard-gate
- *        browsers share one full dispatch whose record-validation refreshes the
- *        validated-versions record. The plan is written before the fail-closed
- *        exit and replayed even when this run failed closed, so one browser's
- *        rot cannot cost the others their E2E (#136). Non-fatal on failure.
+ *   1. VERSION, reads the current release version from the vendor's API
+ *      (Firefox product-details, LibreWolf Codeberg packages, Floorp / Zen /
+ *      Waterfox GitHub releases). Nothing is downloaded.
+ *   2. ENDPOINT, fetches the resolved installer URL with a 1 KB range request
+ *      and asserts the host still serves a binary (2xx, binary content-type,
+ *      plausible size). Catches 404s, HTML error pages and hosts that changed
+ *      shape.
+ *   3. SHA-256, when the version changed since the last run (or on the first
+ *      run), downloads the installer once, hashes it and records {version,
+ *      size, sha256} in the baseline (.watchdog/baseline.json, stored in the
+ *      Actions cache). Same-version runs re-check only the 1 KB range, but flag
+ *      a size change (binary replaced without a bump), except the rolling
+ *      binaries (nightly: fresh binaries inside one N.0a1 window, #276), where
+ *      the replacement is re-verified with a full download instead of flagged.
+ *      Each run logs the baseline's cache-hit status and age, so a silently
+ *      evicted cache is visible instead of masquerading as a first run.
+ *   4. META ISSUE, one `[url-watchdog] status` issue is kept current after
+ *      every run: a per-browser status table (last verified version, size +
+ *      SHA-256, the run that last changed the row, a status tag, the CI-cache
+ *      fallback, the cold-download transfer time, and the E2E-validated version
+ *      with its run link for every row) plus the human ESR fallback line and
+ *      the cache-usage footer, the durable SHA-256 ledger itself stays in
+ *      baseline.json (search `label:url-watchdog` for it).
+ *   5. ERROR ISSUES, rot and same-version size changes still open their own
+ *      issue, deduped per browser (the exact issue title is matched against
+ *      open issues carrying the `url-watchdog` label; rolling binaries like
+ *      nightly are excluded, #276); the watchdog auto-closes any open failure
+ *      issue for a browser once a later run checks it green again.
+ *   6. E2E DISPATCH, a new release triggers the browser E2E: fork browsers get
+ *      a single-browser dispatch (the ADR 0021 manual escape), the hard-gate
+ *      browsers share one full dispatch whose record-validation refreshes the
+ *      validated-versions record. The plan is written before the fail-closed
+ *      exit and replayed even when this run failed closed, so one browser's rot
+ *      cannot cost the others their E2E (#136). Non-fatal on failure.
  * - Local PR probe (--pr, no CI caller since #499): the same stateless vendor
  *   check the removed url-watchdog pr-check job ran — findings surface as
  *   ::warning:: / ::notice:: annotations, always green. Kept for debugging the

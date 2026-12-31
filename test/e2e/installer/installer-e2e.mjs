@@ -4,22 +4,22 @@
  *
  * Three layers:
  *
- * 1. HTTP layer (always runs): starts installer in --smoke-test, exercises token
- *    gate and every /api endpoint (29 assertions). Fast, reliable, no browser
- *    needed.
- * 2. Test-surface layer (--test-surface, default on; --no-test-surface to skip):
- *    exercises the #129 installer test flags — `--port 0` (ephemeral bind,
- *    reported via env.json), `--server-only` (no scan, no UI tab) and the
+ * 1. HTTP layer (always runs): starts installer in --smoke-test, exercises
+ *    token gate and every /api endpoint (29 assertions). Fast, reliable, no
+ *    browser needed.
+ * 2. Test-surface layer (--test-surface, default on; --no-test-surface to
+ *    skip): exercises the #129 installer test flags, `--port 0` (ephemeral
+ *    bind, reported via env.json), `--server-only` (no scan, no UI tab) and the
  *    second-instance path (a second installer on the same port refuses to
  *    serve, the first keeps answering). No browser needed.
- * 3. Restart-scope layer (default on; --no-restart-scope to skip): two copies of
- *    the discovered Firefox install (same image name, different binary dirs)
+ * 3. Restart-scope layer (default on; --no-restart-scope to skip): two copies
+ *    of the discovered Firefox install (same image name, different binary dirs)
  *    run at once, a config install targets copy B, Restart — copy A must
  *    survive (an image-name kill would close it too). Needs a real (non-snap)
  *    Firefox; skips otherwise.
- * 4. UI layer (--ui flag): launches a real Firefox, starts the installer (normal
- *    mode, so it detects the browser), navigates to the web UI, and asserts
- *    cards render with expected statuses.
+ * 4. UI layer (--ui flag): launches a real Firefox, starts the installer
+ *    (normal mode, so it detects the browser), navigates to the web UI, and
+ *    asserts cards render with expected statuses.
  *
  * Usage: node test/e2e/installer/installer-e2e.mjs --snapshot <dir> [--ui] pnpm
  * test:e2e:installer -- [--ui]
