@@ -1,0 +1,1 @@
+import{t as e}from"./prefetch.gYV_CR34.js";e();
