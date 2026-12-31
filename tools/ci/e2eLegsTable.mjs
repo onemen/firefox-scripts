@@ -13,11 +13,11 @@
  *
  * WHAT IS DERIVED (never hand-written in the output)
  *
- * - The leg list, each leg's gate class, browser, OS, portable flag and cache key
- *   come from .github/workflows/e2e.yml: the gates' `required:` / `advisory:`
- *   contract (the required gate plus the warn-only advisory reporter), every
- *   job's `name:` template plus its matrix constraints, and the `with:` block
- *   of its setup-browser step.
+ * - The leg list, each leg's gate class, browser, OS, portable flag and cache
+ *   key come from .github/workflows/e2e.yml: the gates' `required:` /
+ *   `advisory:` contract (the required gate plus the warn-only advisory
+ *   reporter), every job's `name:` template plus its matrix constraints, and
+ *   the `with:` block of its setup-browser step.
  * - Durations and the wall-clock come from ONE run, read through the `gh` CLI.
  *
  * The only hand-written parts are JOB_PURPOSE (what each non-E2E job is FOR)

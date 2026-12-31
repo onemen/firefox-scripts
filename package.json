@@ -85,7 +85,7 @@
     "@microsoft/eslint-plugin-sdl": "1.1.0",
     "@octokit/rest": "22.0.1",
     "@types/node": "26.6.12",
-    "@typescript-eslint/parser": "8.77.0",
+    "@typescript-eslint/parser": "8.79.0",
     "archiver": "8.0.0",
     "clang-format": "1.8.0",
     "eslint": "10.17.0",
@@ -99,11 +99,11 @@
     "globals": "17.15.1",
     "js-yaml": "5.6.1",
     "markdownlint-cli": "0.50.1",
-    "minimatch": "11.0.22",
+    "minimatch": "11.0.27",
     "npm-run-all2": "9.1.0",
     "prettier": "3.10.3",
     "prettier-plugin-astro": "1.1.2",
-    "prettier-plugin-jsdoc": "1.8.1",
+    "prettier-plugin-jsdoc": "1.9.2",
     "puppeteer-core": "26.3.0",
     "typescript": "npm:@typescript/typescript6@^6.0.2"
   }

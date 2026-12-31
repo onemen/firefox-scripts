@@ -79,9 +79,9 @@ const UC_LOADER_MARKER = '[core-smoke] userChrome.js top level executed';
  * Three jobs, all on the autoconfig side so they run at a point where the
  * answer is unambiguous:
  *
- * 1. `pref()` records that config.js executed AT ALL. This is the weakest link: if
- *    autoconfig silently failed, every later assertion would still "pass" on a
- *    browser that never loaded our code.
+ * 1. `pref()` records that config.js executed AT ALL. This is the weakest link:
+ *    if autoconfig silently failed, every later assertion would still "pass" on
+ *    a browser that never loaded our code.
  * 2. A marker line records that userChrome.js — loaded by the statement
  *    immediately before this snippet — actually executed.
  * 3. An nsIConsoleService listener mirrors console output to the same file, so

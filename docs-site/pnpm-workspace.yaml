@@ -22,7 +22,12 @@ autoInstallPeers: true
 saveExact: true
 
 overrides:
-  astro: '>=7.4.7 <8.0.0'
+  # Keep @emnapi/core and @emnapi/runtime on the same 1.11.3 pair. The hoisted
+  # install otherwise pairs astro2tsx's core 1.11.3 with runtime 2.0.0-beta.2,
+  # which crashes astro check (bridge.setLastError is not a function).
+  '@emnapi/core': '1.11.3'
+  '@emnapi/runtime': '1.11.3'
+  astro: '>=7.5.3 <8.0.0'
   http-cache-semantics: '>=4.3.0 <5.0.0'
   postcss-selector-parser: '>=7.1.8 <8.0.0'
   source-map-js: '>=1.2.2 <2.0.0'

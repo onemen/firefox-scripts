@@ -17,13 +17,13 @@
  *
  * 1. every {rel, absPath} entry the publish hashing adds back (extraFiles) is a
  *    registry `ships: true` file's rel inside its package root;
- * 2. every registry file that ships in a package is either hashed with the package
- *    or — for build products that must NOT be hashed — is excluded from the
- *    installer hash's collectDirEntries list;
+ * 2. every registry file that ships in a package is either hashed with the
+ *    package or, for build products that must NOT be hashed, is excluded from
+ *    the installer hash's collectDirEntries list;
  * 3. every gitignored generated file is excluded from every package's gitignore
  *    scan (so no double-hash) via upload.mjs's per-package HASH_EXCLUDE list;
- * 4. every zip-entry extraFile (createZip re-add after gitignore) matches the hash
- *    extraFiles for the same package (zip content = manifest list);
+ * 4. every zip-entry extraFile (createZip re-add after gitignore) matches the
+ *    hash extraFiles for the same package (zip content = manifest list);
  * 5. the two hash-side rel labels used by the installer-fileset hash match the
  *    registry's declared labels.
  *

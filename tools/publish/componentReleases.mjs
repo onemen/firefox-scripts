@@ -221,8 +221,8 @@ export function mergeSelfUpdateBlock(date, urlByAsset, prior) {
  * }} built
  *   package names / platform keys actually rebuilt this run
  * @returns {{scripts: string[]; installer: string[]}} package names for the
- *   scripts release (updater-ui excluded — internal, Pages-only), platform
- *   keys for the installer release (installer binaries only)
+ *   scripts release (updater-ui excluded, internal, Pages-only), platform keys
+ *   for the installer release (installer binaries only)
  */
 
 export function groupBuilt(built) {

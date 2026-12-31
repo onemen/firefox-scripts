@@ -392,8 +392,8 @@ function handleSkipCommand(kind, checked) {
 /**
  * Manual "Download" link: fetch the zip, hand it to the browser via a blob URL
  *
- * - <a download>, so the updater tab is never navigated away from and no new tab
- *   is opened.
+ * - <a download>, so the updater tab is never navigated away from and no new
+ *   tab is opened.
  */
 function downloadPackage(kind) {
   const url =

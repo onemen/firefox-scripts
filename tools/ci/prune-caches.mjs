@@ -228,11 +228,11 @@ function parseGroup(group) {
  *   download URL hash, a new `-v<version>`, a new snap revision) and the
  *   superseded entry can never be restored again — GitHub's per-key version cap
  *   never fires on it either. One entry per layout is the whole useful set.
- * - `pnpm-cache-*`: the content is fully determined by the key's lockfile hashes,
- *   so entries sharing a peeled stem are byte-identical duplicates — only the
- *   newest is ever restored. Old lockfile states only served restore-keys
- *   warm-fill; a cold store after a bump costs one ~1 min re-download, not 5.26
- *   GB of eviction pressure.
+ * - `pnpm-cache-*`: the content is fully determined by the key's lockfile
+ *   hashes, so entries sharing a peeled stem are byte-identical duplicates,
+ *   only the newest is ever restored. Old lockfile states only served
+ *   restore-keys warm-fill; a cold store after a bump costs one ~1 min
+ *   re-download, not 5.26 GB of eviction pressure.
  * - `pnpm-lockfile-verified-*`: pnpm/setup memoizes its lockfile supply-chain
  *   verification per OS/arch and lockfile hash, so every lockfile change mints
  *   one stamp per OS/arch. A stamp certifies the hash it was saved for and

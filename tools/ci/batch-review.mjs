@@ -315,14 +315,14 @@ function spawnSyncGit(cmd, args, opts) {
 /**
  * Write the findings report — twice, on purpose.
  *
- * - `dist/review/batch-findings.json` is the current run's canonical report, the
- *   one the ADR 0020 posting step reads. It is overwritten each run and removed
- *   up front, so a stale one can never be mistaken for a fresh one.
- * - `review-history/batch-findings-<ISO>.json` is the durable archive. `dist/` is
- *   gitignored scratch that ordinary commands delete — an `rm -rf dist` during
- *   unrelated work has already eaten a real report — so the copy that survives
- *   lives outside it, timestamped so successive runs accumulate instead of
- *   overwriting one another.
+ * - `dist/review/batch-findings.json` is the current run's canonical report,
+ *   the one the ADR 0020 posting step reads. It is overwritten each run and
+ *   removed up front, so a stale one can never be mistaken for a fresh one.
+ * - `review-history/batch-findings-<ISO>.json` is the durable archive. `dist/`
+ *   is gitignored scratch that ordinary commands delete, an `rm -rf dist`
+ *   during unrelated work has already eaten a real report, so the copy that
+ *   survives lives outside it, timestamped so successive runs accumulate
+ *   instead of overwriting one another.
  *
  * @param {string} json the serialized report
  * @param {{keep?: boolean}} [opts] `keep: false` writes only the current report

@@ -83,10 +83,10 @@ export function esrMajorOf(version) {
  * the top two by major number win. Consequences (all intended, see the ESR
  * watchdog design):
  *
- * - The serving key flipping which major it carries (e.g. FIREFOX_ESR moving 140
- *   → 153 on the overlap's end) changes NOTHING: 153 is already watched.
- * - When FIREFOX_ESR_NEXT brings a NEW major (e.g. 164 in ~Dec 2026), the window
- *   slides [140,153] → [153,164] and the dropped major leaves tracking.
+ * - The serving key flipping which major it carries (e.g. FIREFOX_ESR moving
+ *   140 → 153 on the overlap's end) changes NOTHING: 153 is already watched.
+ * - When FIREFOX_ESR_NEXT brings a NEW major (e.g. 164 in ~Dec 2026), the
+ *   window slides [140,153] → [153,164] and the dropped major leaves tracking.
  * - Cold start (no state): the two live keys seed the window; with NEXT absent
  *   the window degrades to the serving major alone (single leg) until state
  *   exists.
@@ -701,10 +701,10 @@ export function groupCacheKeysByBrowser(entries, browsers, esrState) {
 /**
  * Truthful Fallback (CI cache) cell from the live cache inventory.
  *
- * - Fork browsers: the version is decoded from the sticky key itself (the key IS
- *   the ground truth — it is named after the installed version that saved it),
- *   so the cell cannot drift from the cache the way a baseline-derived cell
- *   could.
+ * - Fork browsers: the version is decoded from the sticky key itself (the key
+ *   IS the ground truth, it is named after the installed version that saved
+ *   it), so the cell cannot drift from the cache the way a baseline-derived
+ *   cell could.
  * - Non-fork browsers: the key names the browser but not the release (its hash
  *   slot is a sha256 of the download URL), so the cell reports presence + age —
  *   `cached (url-keyed) · <age>` — and leaves the version to the 'Last
