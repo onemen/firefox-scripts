@@ -1,6 +1,6 @@
 {
   "utils": {
-    "hash": "dbfba25c293a56788f1788d6b10a8d09c2fd3faa1850797159c107986889f20d",
+    "hash": "ddc237f0a8979fb96dfe7c93d956a026225e1b8b7e532824c766fed31b0db770",
     "files": [
       "BootstrapLoader.js",
       "chrome.manifest",
@@ -11,7 +11,7 @@
       "userChrome.js",
       "xPref.sys.mjs"
     ],
-    "date": "2026-09-26"
+    "date": "2026-12-31"
   },
   "fx-folder": {
     "hash": "98bda80b0c4036cb4ee849fdd1844aa0e8b0cd39f930ae4ae0d593b53d69fe5f",
@@ -22,7 +22,7 @@
     "date": "2026-08-21"
   },
   "updater-ui": {
-    "hash": "dbd202ddba05b3ee2f9a16c53cfa946ffca72075b5a6013fdb22c1eab86c60ec",
+    "hash": "8edac563381ec076b53e204e91d8b7af0a1268f55883fbe62e1fedb120df5fff",
     "files": [
       "logos/favicon.svg",
       "logos/firefox.png",
@@ -35,7 +35,7 @@
       "updater.html",
       "updater.js"
     ],
-    "date": "2026-09-26"
+    "date": "2026-12-31"
   },
   "installer": {
     "hash": "de1707567d12fc85be5f4c49503708da3f4e657b42a1b39677bc6f4a7f3d744e",
