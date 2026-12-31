@@ -145,6 +145,7 @@ function startupWithLitter(entries, {enumerationFails = false, removeFails = []}
   const sandbox = {
     Services: {
       appinfo: {name: 'Firefox', platformVersion: '140.0'},
+      vc: {compare: (a, b) => Number.parseFloat(a) - Number.parseFloat(b)},
       io: {
         newFileURI: file => ({spec: `file:///${file.path}`}),
         newURI: spec => ({spec}),

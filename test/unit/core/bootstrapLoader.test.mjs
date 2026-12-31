@@ -45,9 +45,29 @@ const CONFIG_SRC = fs.readFileSync(path.join(REPO_ROOT, 'core', 'fx-folder', 'co
  * let tests assert the exact side effects. `externalExtensionLoaders` mirrors
  * the real AddonManager registry (Map keyed by loader.name).
  */
+function comparePlatformVersions(a, b) {
+  const parse = value => {
+    const [major, minor] = value.split('.');
+    const majorNumber = Number.parseInt(major, 10);
+    const minorNumber = Number.parseInt(minor, 10);
+    if (!Number.isFinite(majorNumber) || !Number.isFinite(minorNumber)) {
+      throw new Error(`cannot compare platform version ${value}`);
+    }
+    return {majorNumber, minorNumber, prerelease: /[a-z]/.test(value)};
+  };
+  const va = parse(a);
+  const vb = parse(b);
+  if (va.majorNumber !== vb.majorNumber) return va.majorNumber - vb.majorNumber;
+  if (va.minorNumber !== vb.minorNumber) return va.minorNumber - vb.minorNumber;
+  if (va.prerelease !== vb.prerelease) return va.prerelease ? -1 : 1;
+  return 0;
+}
+
 function makeSandbox(browserName, shared = {}) {
   const observers = [];
   const loadedURIs = [];
+  const importedSpecs = [];
+  const logged = [];
   // `shared` lets a test model one browser session across several evaluations
   // (same AddonManager/XPIDatabase/XPIExports singletons) — the closures below
   // capture these locals, so sharing must happen at creation time.
@@ -64,13 +84,25 @@ function makeSandbox(browserName, shared = {}) {
   const xpidb = shared.xpidb ?? {};
   const origVerifyBundleSignedState = function origVerifyBundleSignedState() {};
   const xpiExports = shared.xpiExports ?? {verifyBundleSignedState: origVerifyBundleSignedState};
+  const prefStore = shared.prefs ?? {};
 
   const sandbox = {
     Services: {
-      appinfo: {name: browserName, platformVersion: '140.0'},
+      prefs: {
+        getBoolPref(key, fallback = false) {
+          return key in prefStore ? Boolean(prefStore[key]) : fallback;
+        },
+      },
+      appinfo: {name: browserName, platformVersion: shared.platformVersion ?? '140.0'},
+      vc: {compare: comparePlatformVersions},
       obs: {
         addObserver(observer) {
           observers.push(observer);
+        },
+      },
+      console: {
+        logStringMessage(message) {
+          logged.push(message);
         },
       },
       scriptloader: {
@@ -93,6 +125,10 @@ function makeSandbox(browserName, shared = {}) {
         }
       },
       importESModule(spec) {
+        importedSpecs.push(spec);
+        if (shared.failImport && spec.includes(shared.failImport)) {
+          throw new Error(`Failed to load ${spec}`);
+        }
         if (spec.endsWith('AddonManager.sys.mjs')) {
           return {
             AddonManager: addonManager,
@@ -108,6 +144,9 @@ function makeSandbox(browserName, shared = {}) {
           return {XPIDatabase: xpidb, AddonInternal: function AddonInternal() {}};
         }
         if (spec.endsWith('XPIExports.sys.mjs')) return {XPIExports: xpiExports};
+        if (spec.endsWith('XPIProvider.sys.mjs')) {
+          return {XPIProvider: {BOOTSTRAP_REASONS: {APP_SHUTDOWN: 2}}};
+        }
         if (spec.endsWith('Console.sys.mjs')) {
           return {
             ConsoleAPI: function ConsoleAPI() {
@@ -119,6 +158,11 @@ function makeSandbox(browserName, shared = {}) {
       },
       defineLazyGetter(target, name, fn) {
         Object.defineProperty(target, name, {get: () => fn(), configurable: true});
+      },
+    },
+    console: {
+      error(...args) {
+        logged.push(args.map(String).join(' '));
       },
     },
     // config.js surface (shared-scope test)
@@ -145,10 +189,12 @@ function makeSandbox(browserName, shared = {}) {
     sandbox,
     observers,
     loadedURIs,
+    importedSpecs,
     addonManager,
     xpidb,
     xpiExports,
     origVerifyBundleSignedState,
+    logged,
   };
 }
 
@@ -240,6 +286,89 @@ test('Firefox: both observers registered, loader registered, patches applied', (
     ctx.origVerifyBundleSignedState,
     'verifyBundleSignedState wrapped'
   );
+});
+
+// ── Add-on module paths follow the platform version ─────────────────────────
+
+test('Firefox 163 and older load the add-on internals from resource://gre/modules/addons', () => {
+  for (const platformVersion of ['140.0', '163.0']) {
+    const ctx = makeSandbox('Firefox', {platformVersion});
+    vm.createContext(ctx.sandbox);
+    vm.runInContext(SRC, ctx.sandbox, {filename: 'BootstrapLoader.js'});
+    void vm.runInContext('BOOTSTRAP_REASONS', ctx.sandbox);
+    for (const name of ['XPIDatabase.sys.mjs', 'XPIExports.sys.mjs', 'XPIProvider.sys.mjs']) {
+      assert.equal(
+        ctx.importedSpecs.includes(`resource://gre/modules/addons/${name}`),
+        true,
+        `${platformVersion}: ${name} loaded from resource://gre/modules/addons`
+      );
+    }
+  }
+});
+
+test('Firefox 164 and newer load the add-on internals from moz-src://', () => {
+  for (const platformVersion of ['164.0a1', '164.0', '165.0a1']) {
+    const ctx = makeSandbox('Firefox', {platformVersion});
+    vm.createContext(ctx.sandbox);
+    vm.runInContext(SRC, ctx.sandbox, {filename: 'BootstrapLoader.js'});
+    void vm.runInContext('BOOTSTRAP_REASONS', ctx.sandbox);
+    for (const name of ['XPIDatabase.sys.mjs', 'XPIExports.sys.mjs', 'XPIProvider.sys.mjs']) {
+      assert.equal(
+        ctx.importedSpecs.includes(`moz-src:///toolkit/mozapps/extensions/internal/${name}`),
+        true,
+        `${platformVersion}: ${name} loaded from moz-src://`
+      );
+    }
+  }
+});
+
+test('setup failure is silent by default and does not throw', () => {
+  const ctx = makeSandbox('Firefox', {
+    platformVersion: '164.0a1',
+    failImport: 'XPIExports.sys.mjs',
+  });
+  vm.createContext(ctx.sandbox);
+  assert.doesNotThrow(() => vm.runInContext(SRC, ctx.sandbox, {filename: 'BootstrapLoader.js'}));
+  assert.equal(ctx.addonManager.registered.length, 0, 'loader not registered after failed setup');
+  assert.equal(ctx.logged.length, 0, 'no log unless the developer pref is enabled');
+});
+
+test('setup failure logs a user-friendly report message when enabled and does not throw', () => {
+  const ctx = makeSandbox('Firefox', {
+    platformVersion: '164.0a1',
+    failImport: 'XPIExports.sys.mjs',
+    prefs: {'extensions.firefox-scripts.logBootstrapLoaderFailures': true},
+  });
+  vm.createContext(ctx.sandbox);
+  assert.doesNotThrow(() => vm.runInContext(SRC, ctx.sandbox, {filename: 'BootstrapLoader.js'}));
+  assert.equal(ctx.addonManager.registered.length, 0, 'loader not registered after failed setup');
+  assert.equal(ctx.logged.length, 2, 'console.error and logStringMessage both logged');
+  for (const line of ctx.logged) {
+    assert.match(line, /BootstrapLoader failed/);
+    assert.match(
+      line,
+      /Report about this to Firefox Scripts developer at https:\/\/github\.com\/onemen\/firefox-scripts\/issues/
+    );
+  }
+});
+
+test('initialization failure logs a user-friendly report message when enabled and does not throw', () => {
+  const ctx = makeSandbox('Firefox', {
+    prefs: {'extensions.firefox-scripts.logBootstrapLoaderFailures': true},
+  });
+  ctx.addonManager.addExternalExtensionLoader = () => {
+    throw new Error('loader registration failed');
+  };
+  vm.createContext(ctx.sandbox);
+  assert.doesNotThrow(() => vm.runInContext(SRC, ctx.sandbox, {filename: 'BootstrapLoader.js'}));
+  assert.equal(ctx.logged.length, 2, 'console.error and logStringMessage both logged');
+  for (const line of ctx.logged) {
+    assert.match(line, /BootstrapLoader failed: loader registration failed/);
+    assert.match(
+      line,
+      /Report about this to Firefox Scripts developer at https:\/\/github\.com\/onemen\/firefox-scripts\/issues/
+    );
+  }
 });
 
 test('Firefox + AddonManager ready: reloads enabled non-WebExtension add-ons only', async () => {
