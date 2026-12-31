@@ -15,6 +15,10 @@ minimumReleaseAgeExclude:
 overrides:
   glob: '>=15.0.14'
   katex: '>=0.18.2'
+  # eslint-plugin-jsx-a11y@6.10.2 calls minimatch as a function (minimatch 3's
+  # CJS export); minimatch 11 exports an object and crashes MDX linting. Keep
+  # minimatch 3 callers on the patched 3.1.5 and everyone else on 11+.
+  'minimatch@<4': '3.1.5'
   minimatch: '>=11.0.23'
   domutils@<=4.0.2: '>=4.1.0 <5.0.0'
 
